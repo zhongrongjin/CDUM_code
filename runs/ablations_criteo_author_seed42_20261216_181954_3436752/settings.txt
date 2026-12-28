@@ -1,0 +1,7 @@
+dataset=criteo
+model_script=criteo_all_author.py
+gpu=2
+seed=42
+epochs=10
+layer_mode=author
+selection=suite

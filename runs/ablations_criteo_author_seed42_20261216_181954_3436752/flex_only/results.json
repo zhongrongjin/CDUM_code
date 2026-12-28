@@ -1,0 +1,68 @@
+{
+  "dataset": "criteo",
+  "validation_source": "valid",
+  "test_used_for_validation": false,
+  "aux": "off",
+  "layer_mode": "author",
+  "seed": 42,
+  "test": {
+    "n": 1397960,
+    "auuc": 0.035413332439108894,
+    "qini": 0.0904146681906344,
+    "lift_at_30_overall": 0.030313032277969318
+  },
+  "implementation": "cpm_four_modules_v1",
+  "response_activation": "softplus",
+  "flex": {
+    "mode": "on",
+    "requested_lambda": 0.001,
+    "effective_lambda": 0.001,
+    "scope": "treat_task_out.kernel - base_task_out.kernel",
+    "reduction": "mean_squared_kernel_difference",
+    "elements_per_kernel": 32,
+    "bias_regularized": false,
+    "new_trainable_parameters": 0,
+    "source": "On Inductive Biases for Heterogeneous Treatment Effect Estimation, Eq.(3), restricted adaptation"
+  },
+  "gate": {
+    "mode": "treatment",
+    "user_input_dim": 384,
+    "projection_dim": 0,
+    "guidance_dim": 32,
+    "gate_input_dim": 32,
+    "new_trainable_parameters": 0,
+    "uses_labels_as_inputs": false
+  },
+  "cross": {
+    "enabled": false,
+    "mode": "0",
+    "layers": 0,
+    "input_dim": 384,
+    "output_dim": 384,
+    "formula": "x0 * (xl @ w) + b + xl; concatenate with x0",
+    "new_trainable_parameters": 0
+  },
+  "auxiliary": {
+    "mode": "off",
+    "cross_response_enabled": false,
+    "propensity_joint_enabled": false,
+    "hidden_dim": 32,
+    "requested_loss_weights": {
+      "x": 0.1,
+      "e": 0.1,
+      "es": 0.1
+    },
+    "response_activation": "softplus",
+    "response_loss": "huber_delta_1",
+    "propensity_activation": "sigmoid",
+    "propensity_loss": "binary_crossentropy",
+    "effect_activation": "linear",
+    "cross_space": "response",
+    "response_conditioning": "observed_treatment",
+    "uses_labels_as_inputs": false,
+    "new_trainable_parameters": 0
+  },
+  "source_sha256": "6882d0a7b48839a0f3237d80cefd599664a814ab1305767a53828bb8e7f2c03b",
+  "checkpoint": "runs/ablations_criteo_author_seed42_20261216_181954_3436752/flex_only/final.weights.h5",
+  "selection": "Final configured epoch; test evaluated after training"
+}

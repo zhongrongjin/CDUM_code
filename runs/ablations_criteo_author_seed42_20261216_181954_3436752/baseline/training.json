@@ -1,0 +1,474 @@
+{
+  "implementation": "cpm_four_modules_v1",
+  "aux": "off",
+  "layer_mode": "author",
+  "seed": 42,
+  "source_sha256": "6882d0a7b48839a0f3237d80cefd599664a814ab1305767a53828bb8e7f2c03b",
+  "loss_weights": {
+    "treat_task": 1.0,
+    "base_task": 1.0
+  },
+  "flex": {
+    "mode": "off",
+    "requested_lambda": 0.001,
+    "effective_lambda": 0.0,
+    "scope": "treat_task_out.kernel - base_task_out.kernel",
+    "reduction": "mean_squared_kernel_difference",
+    "elements_per_kernel": 32,
+    "bias_regularized": false,
+    "new_trainable_parameters": 0,
+    "source": "On Inductive Biases for Heterogeneous Treatment Effect Estimation, Eq.(3), restricted adaptation"
+  },
+  "gate": {
+    "mode": "treatment",
+    "user_input_dim": 384,
+    "projection_dim": 0,
+    "guidance_dim": 32,
+    "gate_input_dim": 32,
+    "new_trainable_parameters": 0,
+    "uses_labels_as_inputs": false
+  },
+  "cross": {
+    "enabled": false,
+    "mode": "0",
+    "layers": 0,
+    "input_dim": 384,
+    "output_dim": 384,
+    "formula": "x0 * (xl @ w) + b + xl; concatenate with x0",
+    "new_trainable_parameters": 0
+  },
+  "auxiliary": {
+    "mode": "off",
+    "cross_response_enabled": false,
+    "propensity_joint_enabled": false,
+    "hidden_dim": 32,
+    "requested_loss_weights": {
+      "x": 0.1,
+      "e": 0.1,
+      "es": 0.1
+    },
+    "response_activation": "softplus",
+    "response_loss": "huber_delta_1",
+    "propensity_activation": "sigmoid",
+    "propensity_loss": "binary_crossentropy",
+    "effect_activation": "linear",
+    "cross_space": "response",
+    "response_conditioning": "observed_treatment",
+    "uses_labels_as_inputs": false,
+    "new_trainable_parameters": 0
+  },
+  "dataset": "criteo",
+  "batch_size": 4096,
+  "trainable_parameters": 59970,
+  "initial_gate_state": {
+    "rows": 256,
+    "source": "first training rows",
+    "fixed_treatment": {
+      "0": {
+        "treat": {
+          "mean_weights": [
+            0.47028258442878723,
+            0.1017514318227768,
+            0.42796599864959717
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 1.4901161193847656e-08
+        },
+        "base": {
+          "mean_weights": [
+            0.2857019007205963,
+            0.36330658197402954,
+            0.35099148750305176
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 2.9802322387695312e-08
+        }
+      },
+      "1": {
+        "treat": {
+          "mean_weights": [
+            0.4722851514816284,
+            0.10116039216518402,
+            0.426554411649704
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 4.470348358154297e-08
+        },
+        "base": {
+          "mean_weights": [
+            0.2866392731666565,
+            0.3589187264442444,
+            0.3544420003890991
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 0.0
+        }
+      }
+    },
+    "max_expert_pair_abs_difference": 0.0
+  },
+  "final_gate_state": {
+    "rows": 256,
+    "source": "first training rows",
+    "fixed_treatment": {
+      "0": {
+        "treat": {
+          "mean_weights": [
+            0.48918917775154114,
+            0.10941818356513977,
+            0.40139269828796387
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 5.960464477539063e-08
+        },
+        "base": {
+          "mean_weights": [
+            0.2942844033241272,
+            0.3672623932361603,
+            0.3384532034397125
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 0.0
+        }
+      },
+      "1": {
+        "treat": {
+          "mean_weights": [
+            0.4708283841609955,
+            0.102989561855793,
+            0.4261820912361145
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 3.725290298461914e-08
+        },
+        "base": {
+          "mean_weights": [
+            0.28976568579673767,
+            0.3538510799407959,
+            0.35638323426246643
+          ],
+          "across_user_std": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_row_sum_error": 0.0
+        }
+      }
+    },
+    "max_expert_pair_abs_difference": 0.0
+  },
+  "response_activation": "softplus",
+  "pred_batch_size": 4096,
+  "initial_head_state": {
+    "difference_mse": 0.15903683006763458,
+    "weighted_penalty": 0.0
+  },
+  "final_head_state": {
+    "difference_mse": 0.5230852365493774,
+    "weighted_penalty": 0.0
+  },
+  "epochs": 10,
+  "optimizer_steps": 27300,
+  "train_rows": 11183673,
+  "valid_rows": 1397959,
+  "steps_per_epoch": 2730,
+  "validation_steps": 341,
+  "split_seed": 42,
+  "split_policy": "Original in-memory 8:1:1",
+  "step_policy": "Original repeating fixed-order generator and floor-division steps retained",
+  "lr_monitor": "val_factual_huber",
+  "early_stopping": false,
+  "checkpoint_selection": "Final configured epoch; no test-based selection",
+  "variable_tracking": {
+    "expert_0": {
+      "variables": 4,
+      "all_registered": false
+    },
+    "expert_1": {
+      "variables": 4,
+      "all_registered": false
+    },
+    "expert_2": {
+      "variables": 4,
+      "all_registered": false
+    },
+    "tower_treat": {
+      "variables": 2,
+      "all_registered": false
+    },
+    "tower_base": {
+      "variables": 2,
+      "all_registered": false
+    },
+    "treat_task_out": {
+      "variables": 2,
+      "all_registered": true
+    },
+    "base_task_out": {
+      "variables": 2,
+      "all_registered": true
+    },
+    "gate_softmax_treat": {
+      "variables": 1,
+      "all_registered": true
+    },
+    "gate_softmax_base": {
+      "variables": 1,
+      "all_registered": true
+    }
+  },
+  "max_abs_updates": {
+    "expert_0": {
+      "expert_0/kernel0:0": 0.0,
+      "expert_0/kernel1:0": 0.0,
+      "expert_0/bias0:0": 0.0,
+      "expert_0/bias1:0": 0.0
+    },
+    "expert_1": {
+      "expert_1/kernel0:0": 0.0,
+      "expert_1/kernel1:0": 0.0,
+      "expert_1/bias0:0": 0.0,
+      "expert_1/bias1:0": 0.0
+    },
+    "expert_2": {
+      "expert_2/kernel0:0": 0.0,
+      "expert_2/kernel1:0": 0.0,
+      "expert_2/bias0:0": 0.0,
+      "expert_2/bias1:0": 0.0
+    },
+    "tower_treat": {
+      "tower_treat/kernel0:0": 0.0,
+      "tower_treat/bias0:0": 0.0
+    },
+    "tower_base": {
+      "tower_base/kernel0:0": 0.0,
+      "tower_base/bias0:0": 0.0
+    },
+    "treat_task_out": {
+      "treat_task_out/kernel:0": 1.8792359828948975,
+      "treat_task_out/bias:0": 0.09150442481040955
+    },
+    "base_task_out": {
+      "base_task_out/kernel:0": 1.9112346172332764,
+      "base_task_out/bias:0": 0.12145830690860748
+    },
+    "gate_softmax_treat": {
+      "gate_softmax_treat/kernel:0": 1.6186386346817017e-06
+    },
+    "gate_softmax_base": {
+      "gate_softmax_base/kernel:0": 2.7976930141448975e-06
+    }
+  },
+  "history": {
+    "loss": [
+      0.01993979699909687,
+      0.015068646520376205,
+      0.015023044310510159,
+      0.01499290019273758,
+      0.014981190674006939,
+      0.014966052956879139,
+      0.014961040578782558,
+      0.014956822618842125,
+      0.014948715455830097,
+      0.014946493320167065
+    ],
+    "treat_task_loss": [
+      0.017103072255849838,
+      0.013133390806615353,
+      0.013095660135149956,
+      0.013069996610283852,
+      0.013059861958026886,
+      0.013046727515757084,
+      0.01304265484213829,
+      0.013038978911936283,
+      0.013032057322561741,
+      0.01303011178970337
+    ],
+    "base_task_loss": [
+      0.0028367172926664352,
+      0.001935244887135923,
+      0.001927357749082148,
+      0.001922890543937683,
+      0.0019213506020605564,
+      0.0019193058833479881,
+      0.0019183852709829807,
+      0.0019178243819624186,
+      0.0019166353158652782,
+      0.0019163819961249828
+    ],
+    "treat_task_mean_squared_error": [
+      0.034206144511699677,
+      0.026266783475875854,
+      0.02619132027029991,
+      0.026139993220567703,
+      0.026119723916053772,
+      0.026093455031514168,
+      0.02608530968427658,
+      0.026077957823872566,
+      0.026064114645123482,
+      0.02606022357940674
+    ],
+    "base_task_mean_squared_error": [
+      0.0056734345853328705,
+      0.003870489774271846,
+      0.003854715498164296,
+      0.003845781087875366,
+      0.003842701204121113,
+      0.0038386117666959763,
+      0.0038367705419659615,
+      0.003835648763924837,
+      0.0038332706317305565,
+      0.0038327639922499657
+    ],
+    "val_loss": [
+      0.015097280032932758,
+      0.01502332091331482,
+      0.015013872645795345,
+      0.014999118633568287,
+      0.015000298619270325,
+      0.014997240155935287,
+      0.01499999314546585,
+      0.014995814301073551,
+      0.01499730721116066,
+      0.014991909265518188
+    ],
+    "val_treat_task_loss": [
+      0.013164388947188854,
+      0.013101091608405113,
+      0.013093889690935612,
+      0.013084311969578266,
+      0.01308294478803873,
+      0.013082032091915607,
+      0.013084731996059418,
+      0.013081565499305725,
+      0.01308218203485012,
+      0.013078221119940281
+    ],
+    "val_base_task_loss": [
+      0.0019328907364979386,
+      0.0019222318660467863,
+      0.0019199782982468605,
+      0.0019148054998368025,
+      0.001917347894050181,
+      0.001915206667035818,
+      0.0019152623135596514,
+      0.0019142499659210443,
+      0.0019151141168549657,
+      0.0019136988557875156
+    ],
+    "val_treat_task_mean_squared_error": [
+      0.02632877789437771,
+      0.026202183216810226,
+      0.026187779381871223,
+      0.026168623939156532,
+      0.02616589516401291,
+      0.026164067909121513,
+      0.026169463992118835,
+      0.02616313099861145,
+      0.02616436779499054,
+      0.02615644410252571
+    ],
+    "val_base_task_mean_squared_error": [
+      0.0038657814729958773,
+      0.0038444637320935726,
+      0.003839956596493721,
+      0.003829610999673605,
+      0.003834695788100362,
+      0.003830413334071636,
+      0.0038305246271193027,
+      0.0038284999318420887,
+      0.0038302282337099314,
+      0.0038273981772363186
+    ],
+    "factual_huber": [
+      0.019939789548516273,
+      0.015068635693751276,
+      0.015023017884232104,
+      0.014992887154221535,
+      0.014981212560087442,
+      0.014966033399105072,
+      0.014961040113121271,
+      0.014956803293898702,
+      0.014948692638427019,
+      0.014946493785828352
+    ],
+    "val_factual_huber": [
+      0.015097279683686793,
+      0.0150233234744519,
+      0.015013867989182472,
+      0.014999117469415069,
+      0.015000292682088912,
+      0.014997238758951426,
+      0.014999994309619069,
+      0.01499581546522677,
+      0.014997296151705086,
+      0.014991919975727797
+    ],
+    "epoch_end_head_difference_mse": [
+      0.3126210868358612,
+      0.3616514801979065,
+      0.39346545934677124,
+      0.4273108243942261,
+      0.4595930576324463,
+      0.47667625546455383,
+      0.49147698283195496,
+      0.5051418542861938,
+      0.5140163898468018,
+      0.5230852365493774
+    ],
+    "epoch_end_head_penalty": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lr": [
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0010000000474974513,
+      0.0006000000284984708,
+      0.0006000000284984708,
+      0.0003600000054575503,
+      0.0003600000054575503,
+      0.0003600000054575503,
+      0.00021600000036414713,
+      0.00021600000036414713
+    ]
+  },
+  "boundary": "Four historical extensions integrated with independent switches. Auxiliary supervision retains the Softplus adaptation and fixed response conditions. Author/tracked remains separate; expert seeds are unchanged. No full DESCN or FlexTENet claim."
+}

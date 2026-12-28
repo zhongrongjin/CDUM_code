@@ -1,0 +1,75 @@
+{
+  "implementation": "cpm_four_modules_v1",
+  "dataset": "criteo",
+  "gate": {
+    "mode": "user",
+    "user_input_dim": 768,
+    "projection_dim": 32,
+    "guidance_dim": 32,
+    "gate_input_dim": 64,
+    "new_trainable_parameters": 24800,
+    "uses_labels_as_inputs": false
+  },
+  "cross": {
+    "enabled": true,
+    "mode": "1",
+    "layers": 1,
+    "input_dim": 384,
+    "output_dim": 768,
+    "formula": "x0 * (xl @ w) + b + xl; concatenate with x0",
+    "new_trainable_parameters": 768
+  },
+  "aux": {
+    "mode": "full",
+    "cross_response_enabled": true,
+    "propensity_joint_enabled": true,
+    "hidden_dim": 32,
+    "requested_loss_weights": {
+      "x": 0.1,
+      "e": 0.1,
+      "es": 0.1
+    },
+    "response_activation": "softplus",
+    "response_loss": "huber_delta_1",
+    "propensity_activation": "sigmoid",
+    "propensity_loss": "binary_crossentropy",
+    "effect_activation": "linear",
+    "cross_space": "response",
+    "response_conditioning": "fixed_t1_t0",
+    "uses_labels_as_inputs": false,
+    "new_trainable_parameters": 49282
+  },
+  "flex": {
+    "mode": "on",
+    "requested_lambda": 0.001,
+    "effective_lambda": 0.001,
+    "scope": "treat_task_out.kernel - base_task_out.kernel",
+    "reduction": "mean_squared_kernel_difference",
+    "elements_per_kernel": 32,
+    "bias_regularized": false,
+    "new_trainable_parameters": 0,
+    "source": "On Inductive Biases for Heterogeneous Treatment Effect Estimation, Eq.(3), restricted adaptation"
+  },
+  "layer_mode": "author",
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 4096,
+  "embedding_dim": 32,
+  "learning_rate": 0.001,
+  "lr_factor": 0.6,
+  "lr_patience": 2,
+  "lr_monitor": "val_factual_huber",
+  "min_lr": 1e-06,
+  "early_stopping": false,
+  "response_activation": "softplus",
+  "paths": {
+    "raw_path": "/home/star/Disk1/dgliu/uplift/uplift/datax/criteo/criteo-uplift-v2.1.csv"
+  },
+  "pred_batch_size": 4096,
+  "source_sha256": "6882d0a7b48839a0f3237d80cefd599664a814ab1305767a53828bb8e7f2c03b",
+  "runtime": {
+    "tensorflow": "2.7.3",
+    "numpy": "1.24.4",
+    "pandas": "1.3.5"
+  }
+}
