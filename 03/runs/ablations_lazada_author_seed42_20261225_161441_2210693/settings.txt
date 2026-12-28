@@ -1,0 +1,8 @@
+dataset=lazada
+model_script=lazada_all_author_holdout.py
+validation=10 percent split from original Lazada train CSV; official test held out
+gpu=7
+seed=42
+epochs=10
+layer_mode=author
+selection=suite
