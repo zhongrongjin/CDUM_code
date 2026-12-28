@@ -1,0 +1,68 @@
+{
+  "dataset": "lazada",
+  "validation_source": "train_split",
+  "test_used_for_validation": false,
+  "aux": "full",
+  "layer_mode": "author",
+  "seed": 43,
+  "test": {
+    "n": 181669,
+    "auuc": 0.0030432104134604002,
+    "qini": 0.02192057228143729,
+    "lift_at_30_overall": 0.008284528976155503
+  },
+  "implementation": "cpm_four_modules_v1_lazada_train_validation_holdout",
+  "response_activation": "softplus",
+  "flex": {
+    "mode": "on",
+    "requested_lambda": 0.001,
+    "effective_lambda": 0.001,
+    "scope": "treat_task_out.kernel - base_task_out.kernel",
+    "reduction": "mean_squared_kernel_difference",
+    "elements_per_kernel": 32,
+    "bias_regularized": false,
+    "new_trainable_parameters": 0,
+    "source": "On Inductive Biases for Heterogeneous Treatment Effect Estimation, Eq.(3), restricted adaptation"
+  },
+  "gate": {
+    "mode": "treatment",
+    "user_input_dim": 5312,
+    "projection_dim": 0,
+    "guidance_dim": 32,
+    "gate_input_dim": 32,
+    "new_trainable_parameters": 0,
+    "uses_labels_as_inputs": false
+  },
+  "cross": {
+    "enabled": true,
+    "mode": "1",
+    "layers": 1,
+    "input_dim": 2656,
+    "output_dim": 5312,
+    "formula": "x0 * (xl @ w) + b + xl; concatenate with x0",
+    "new_trainable_parameters": 5312
+  },
+  "auxiliary": {
+    "mode": "full",
+    "cross_response_enabled": true,
+    "propensity_joint_enabled": true,
+    "hidden_dim": 32,
+    "requested_loss_weights": {
+      "x": 0.1,
+      "e": 0.1,
+      "es": 0.1
+    },
+    "response_activation": "softplus",
+    "response_loss": "huber_delta_1",
+    "propensity_activation": "sigmoid",
+    "propensity_loss": "binary_crossentropy",
+    "effect_activation": "linear",
+    "cross_space": "response",
+    "response_conditioning": "fixed_t1_t0",
+    "uses_labels_as_inputs": false,
+    "new_trainable_parameters": 340098
+  },
+  "source_sha256": "86d635c85a5924ec689ac7394651d3813b52692a5344013172f083b28f40ce10",
+  "checkpoint": "runs/ablations_lazada_author_seed43_20261226_091036_160213/without_gate/final.weights.h5",
+  "selection": "Final configured epoch; test evaluated after training"
+}
